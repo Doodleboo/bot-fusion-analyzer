@@ -3456,6 +3456,42 @@
         "name": "gastrodonwest",
         "typos": ["gastrodon w", "gastodon w", "gastrodos w", "gastrodon.w", "gastrodon..w"],
         "display_name":"Gastrodon West"
+    },
+    {
+        "id":"577",
+        "name": "tornadusincarnate",
+        "typos": ["tornadus.inc", "tornadus..inc", "turnudus.inc", "turnudus..inc"],
+        "display_name":"Tornadus Incarnate"
+    },
+    {
+        "id":"578",
+        "name": "tornadustherian",
+        "typos": ["tornadus.the", "tornadus..the", "turnudus.the", "turnudus..the"],
+        "display_name":"Tornadus Therian"
+    },
+    {
+        "id":"579",
+        "name": "thundurusincarnate",
+        "typos": ["thundurus.inc", "thundurus..inc", "thunderus.inc", "thunderus..inc"],
+        "display_name":"Thundurus Incarnate"
+    },
+    {
+        "id":"580",
+        "name": "thundurustherian",
+        "typos": ["thundurus.the", "thundurus..the", "thunderus.the", "thunderus..the"],
+        "display_name":"Thundurus Therian"
+    },
+    {
+        "id":"581",
+        "name": "landorusincarnate",
+        "typos": ["landorus.inc", "landorus..inc", "landurus.inc", "landurus..inc"],
+        "display_name":"Landorus Incarnate"
+    },
+    {
+        "id":"582",
+        "name": "landorustherian",
+        "typos": ["landorus.the", "landorus..the", "landurus.the", "landurus..the"],
+        "display_name":"Landorus Therian"
     }
 
     ]
