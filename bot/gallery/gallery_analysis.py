@@ -1,7 +1,5 @@
 import re
 import string
-from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
 
 from discord import Message
 
@@ -12,6 +10,7 @@ from bot.core.filename_analysis import FusionFilename
 from bot.core.issues import MissingMessageId, UnknownSprite, DifferentFilenameIds, IncorrectGallery, \
     FileName, OutOfDex, PokemonNameNotFound, MoreThanOneImage
 from bot.gallery.emojis import check_for_custom_emoji
+from bot.gallery.gallery_history import first_day_of_current_month
 from bot.misc import utils
 from bot.misc.exceptions import DifferentFusionsInSameGalleryMessage, MisnumberedGalleryID
 
@@ -169,17 +168,9 @@ async def search_in_same_month(analysis: Analysis) -> int:
         gallery_channel = ctx().pif.assets
 
     match_count = 0
-    async for message in gallery_channel.history(after=last_day_of_previous_month(), oldest_first=True):
+    async for message in gallery_channel.history(after=first_day_of_current_month(), oldest_first=True):
         match_count += same_fusion_and_author_instances(message, analysis.message, analysis.fusion_filename.dex_ids)
     return match_count
-
-
-def last_day_of_previous_month() -> datetime:
-    # Gallery cutoff: Midnight EST when a new month starts
-    est_tz = ZoneInfo("America/New_York")
-    now = datetime.now(est_tz)
-    first_day_of_current_month = datetime(now.year, now.month, 1, tzinfo=est_tz)
-    return first_day_of_current_month - timedelta(days=1)
 
 
 def same_fusion_and_author_instances(message: Message, og_message: Message, id_to_find: str) -> int:

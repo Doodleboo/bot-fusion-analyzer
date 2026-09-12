@@ -36,6 +36,11 @@ async def similar_command(interaction: discord.Interaction, sprite: discord.Atta
     await command_actions.similar_action(interaction, sprite)
 
 
+@tree.command(name="extract-collab-credits", description="Get collab credits from the gallery. Internal use only")
+async def gallery_collab_credits(interaction: discord.Interaction):
+    await command_actions.collab_credits_action(interaction)
+
+
 @bot.event
 async def on_ready():
     await tree.sync()
