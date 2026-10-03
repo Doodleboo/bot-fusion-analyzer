@@ -3492,6 +3492,18 @@
         "name": "landorustherian",
         "typos": ["landorus.the", "landorus..the", "landurus.the", "landurus..the"],
         "display_name":"Landorus Therian"
+    },
+    {
+        "id":"583",
+        "name": "salandit",
+        "typos": ["saladit", "sandladit"],
+        "display_name":"Salandit"
+    },
+    {
+        "id":"584",
+        "name": "salazzle",
+        "typos": ["salazle", "salazze"],
+        "display_name":"Salazzle"
     }
 
     ]
