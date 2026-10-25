@@ -3504,6 +3504,54 @@
         "name": "salazzle",
         "typos": ["salazle", "salazze"],
         "display_name":"Salazzle"
+    },
+    {
+      "id":"585",
+      "name": "inkay",
+      "typos": ["inkey"],
+      "display_name":"Inkay"
+    },
+    {
+      "id":"586",
+      "name": "malamar",
+      "typos": ["malmar", "mamalar"],
+      "display_name":"Malamar"
+    },
+    {
+      "id":"587",
+      "name": "archen",
+      "typos": ["arhcen", "arkhen"],
+      "display_name":"Archen"
+    },
+    {
+      "id":"588",
+      "name": "archeops",
+      "typos": ["arceohps", "archeps"],
+      "display_name":"Archeops"
+    },
+    {
+      "id":"589",
+      "name": "tirtouga",
+      "typos": ["turtouga", "tirtoga"],
+      "display_name":"Tirtouga"
+    },
+    {
+      "id":"590",
+      "name": "carracosta",
+      "typos": ["carcosta", "carrecosta"],
+      "display_name":"Carracosta"
+    },
+    {
+      "id":"591",
+      "name": "drilbur",
+      "typos": ["drillbur", "drilbir", "drilber"],
+      "display_name":"Drilbur"
+    },
+    {
+      "id":"592",
+      "name": "excadrill",
+      "typos": ["excadril", "exadril", "escadril"],
+      "display_name":"Excadrill"
     }
 
     ]
