@@ -3552,6 +3552,18 @@
       "name": "excadrill",
       "typos": ["excadril", "exadril", "escadril"],
       "display_name":"Excadrill"
+    },
+    {
+      "id":"593",
+      "name": "morelull",
+      "typos": ["morelul", "morellul", "morlul"],
+      "display_name":"Morelull"
+    },
+    {
+      "id":"594",
+      "name": "shiinotic",
+      "typos": ["shinotic", "shiin", "inotic"],
+      "display_name":"Shiinotic"
     }
 
     ]
