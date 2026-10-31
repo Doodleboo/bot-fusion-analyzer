@@ -85,6 +85,15 @@ async def react_with_emoji(analysis_list: list[Analysis], message: Message):
         await message.add_reaction(fallback_emoji)
 
 
+async def react_with_good_emoji(analysis: Analysis, message: Message):
+    custom_emoji = grab_good_custom_emoji(analysis)
+    try:
+        await message.add_reaction(custom_emoji)
+
+    except HTTPException:
+        await message.add_reaction("❤️")
+
+
 async def check_for_custom_emoji(analysis: Analysis):
     for pokemon_id in analysis.fusion_filename.ids_list():
         try:
@@ -102,11 +111,15 @@ def grab_custom_emoji(analysis_list: list[Analysis]) -> str:
             return f"<{ERROR_EMOJI}>"
 
     first_analysis = analysis_list[0]
+    return grab_good_custom_emoji(first_analysis)
+
+
+def grab_good_custom_emoji(analysis: Analysis) -> str:
     if random.randint(0, 100) == 100:
         return f"<{RAREST_EMOJI}>"
 
-    if first_analysis.special_gallery_emoji > 0:
-        return SPECIAL_EMOJIS.get(first_analysis.special_gallery_emoji)
+    if analysis.special_gallery_emoji > 0:
+        return SPECIAL_EMOJIS.get(analysis.special_gallery_emoji)
 
     return random.choice(GOOD_EMOJIS)
 

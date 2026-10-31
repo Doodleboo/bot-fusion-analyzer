@@ -12,7 +12,7 @@ from bot.context.setup import ctx
 from bot.context.user_identifier import user_is_potential_spriter, user_is_sprite_manager
 from bot.core.analysis import Analysis
 from bot.core.analyzer import send_full_analysis, generate_analysis, generate_gallery_analysis_list
-from bot.gallery.emojis import react_with_emoji, replace_emoji
+from bot.gallery.emojis import react_with_emoji, replace_emoji, react_with_good_emoji
 from bot.misc.enums import AnalysisType, Severity, OptedType
 from bot.misc.exceptions import MisnumberedGalleryID
 from bot.misc.utils import fancy_print, attachment_not_an_image
@@ -74,9 +74,8 @@ async def handle_zigzag_galpost(message: Message):
         channel = ctx().pif.zigzagoon
     else:
         channel = ctx().pif.logs
+        await react_with_good_emoji(analysis, message)  # Reacting with good emojis even on controversial
     await send_full_analysis(analysis, channel)
-    if analysis.severity != Severity.refused:
-        await react_with_emoji([analysis], message)
 
 
 async def handle_regular_analysis(message: Message, auto_spritework: bool = False, reply_text: str|None = None):

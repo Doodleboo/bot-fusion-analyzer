@@ -84,7 +84,7 @@ async def send_extra_embeds(analysis: Analysis,
 
 async def send_analysis(analysis: Analysis,
                         channel: TextChannel|Thread|DMChannel):
-    if analysis.severity.is_warn_severity() and analysis.type.is_gallery():
+    if analysis.severity.is_warn_severity() and analysis.type.is_gallery() and not analysis.type.is_zigzag_galpost():
         ping_owner = analysis.message.author.mention
     else:
         ping_owner = None
