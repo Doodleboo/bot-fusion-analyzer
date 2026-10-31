@@ -42,9 +42,9 @@ similarity = TutorialSection(
             "It's grabbing the colors you used on your sprite, and comparing them against eachother. This is to ensure "
             "that your colors are distinct enough.\nIf it's for a fusion, try to keep your similarity to 7 or below. "
             "Anything over 10 most of the time means that you have some unaccounted colors in there that are *almost "
-            "identical* to others you used, yet not quite the same shade.\nWrite ?tag analyser for a link to a website "
-            "that will show you which color pairs are the most similar, so that you can convert them into a single "
-            "color.\nYou can use the /similar command to check the color pairs too!"
+            "identical* to others you used, yet not quite the same shade.\nUse the command '/tag get analyser' for a "
+            "link to a website that will show you which color pairs are the most similar, so that you can convert them "
+            "into a single color.\nYou can use the /similar command to check the color pairs too!"
 )
 
 grid = TutorialSection(
@@ -74,8 +74,8 @@ half_pixels = TutorialSection(
             "look 'out of place'.\n"
             "In some cases, the *entire sprite* may be half pixels. This probably means that the sprite you had "
             "originally wasn't 96x96, so upscaling it made a bunch of half pixels appear. Try to recover the image "
-            "before upscaling if you have it, and try upscaling with an external website. If you write `?tag upscaler` "
-            "you will be linked to one of these.\n"
+            "before upscaling if you have it, and try upscaling with an external website. If you write `/tag get "
+            "upscaler` you will be linked to one of these.\n"
             "For more information, check out the relevant part of the Spriting Guidelines: "
             "https://discord.com/channels/302153478556352513/873571372981452830/909614622049460265",
     image="half_pixels.png"
