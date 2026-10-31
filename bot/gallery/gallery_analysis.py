@@ -67,7 +67,7 @@ def correct_content_ids(first_analysis: Analysis, first_filename: FusionFilename
 
 
 def exact_content_id_found(analysis: Analysis, filename_id: str) -> bool:
-    exact_content_id_result = re.search(filename_id, analysis.message.content)
+    exact_content_id_result = re.search(filename_id.replace('.', '\.'), analysis.message.content)
     if exact_content_id_result is not None:
         return True
     analysis.add_issue(MissingMessageId())
