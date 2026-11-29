@@ -15,7 +15,7 @@ AUTOGEN_MAX_ID = 572    # Dragalge
 NECROZMA_DEX_ID = 450
 
 DEX_ID = r'[1-9]\d{0,2}'
-LETTER = r'[a-z]{0,1}'
+LETTER = r'[a-z]{0,2}'
 
 # 123.456
 NUMBER_PATTERN_FUSION_ID = rf'({DEX_ID})\.({DEX_ID})'
