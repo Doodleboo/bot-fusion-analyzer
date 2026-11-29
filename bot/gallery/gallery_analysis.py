@@ -188,13 +188,17 @@ def same_fusion_and_author_instances(message: Message, og_message: Message, id_t
 async def ensure_correct_letter(analysis: Analysis, past_instances: int):
     if analysis.fusion_filename.letter == "a":  # "A" isn't a problem if there is no letterless version
         return
+
     if past_instances == 0:
         correct_letter = ""
-    elif past_instances > 26:
+    elif 1 <= past_instances <= 26:
+        correct_letter = string.ascii_lowercase[past_instances - 1]
+    elif 27 <= past_instances <= 52:
+        correct_letter = "z" + string.ascii_lowercase[past_instances - 27]
+    else:
         await ctx().doodledoo.debug.send(f"Too many gallery instances: ({analysis.message.jump_url})")
         return
-    else:
-        correct_letter = string.ascii_lowercase[past_instances - 1]
+
     if correct_letter != analysis.fusion_filename.letter:
         await ctx().doodledoo.debug.send(f"Potentially wrong letter **{analysis.fusion_filename.letter}** shold be {correct_letter}: ({analysis.message.jump_url})")
         #analysis.add_issue(WrongLetter(correct_letter))
