@@ -24,6 +24,7 @@ class Description(str, Enum):
     name_not_found      = "Not found in gallery message"
     wrong_letter        = "Wrong filename alt letter"
     missing_letters     = "Missing alt letters in message"
+    wrong_order         = "Fusion filename or text are in the wrong order"
     not_png             = "Invalid image format"
     invalid_size        = "Invalid size"
     custom              = "custom base"

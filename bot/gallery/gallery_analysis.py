@@ -8,7 +8,7 @@ from bot.core.analysis import Analysis
 from bot.core.content_analysis import handle_dex_verification
 from bot.core.filename_analysis import FusionFilename
 from bot.core.issues import MissingMessageId, UnknownSprite, DifferentFilenameIds, IncorrectGallery, \
-    FileName, OutOfDex, PokemonNameNotFound, MoreThanOneImage
+    FileName, OutOfDex, PokemonNameNotFound, MoreThanOneImage, WrongFusionOrder
 from bot.gallery.emojis import check_for_custom_emoji
 from bot.gallery.gallery_history import first_day_of_current_month
 from bot.misc import utils
@@ -122,11 +122,24 @@ def pokemon_name_checks(analysis_list: list[Analysis]):
     if first_analysis.issues.has_issue(OutOfDex):
         return
     ensure_pokemon_names_appear(first_analysis)
+    if first_analysis.fusion_filename.id_type.is_fusion():
+        ensure_correct_fusion_order(first_analysis)
 
 
 def ensure_pokemon_names_appear(analysis: Analysis):
     for pokemon_id in analysis.fusion_filename.ids_list():
         check_name_in_message(pokemon_id, analysis)
+
+
+def ensure_correct_fusion_order(analysis: Analysis):
+    message_content = analysis.message.content.lower()
+    ids_list: list[str] = analysis.fusion_filename.ids_list()
+    head_text_position = pokemon_name_position(ids_list[0], message_content)
+    body_text_position = pokemon_name_position(ids_list[1], message_content)
+    if head_text_position == -1 or body_text_position == -1:
+        return
+    if head_text_position > body_text_position:
+        analysis.add_issue(WrongFusionOrder())
 
 
 def check_name_in_message(pokemon_id: str, analysis: Analysis):
@@ -147,6 +160,19 @@ def check_typos_in_message(pokemon_id: str, message_content: str) -> bool:
         if typo_result is not None:
             return True
     return False
+
+
+def pokemon_name_position(pokemon_id: str, message_content: str) -> int:
+    clean_name = NAME_MAP.get(pokemon_id)
+    clean_name_result = re.search(clean_name.lower(), message_content)
+    if clean_name_result is not None:
+        return clean_name_result.start()
+    typos: list[str] = TYPOS_MAP.get(pokemon_id)
+    for typo in typos:
+        typo_result = re.search(typo.lower(), message_content)
+        if typo_result is not None:
+            return typo_result.start()
+    return -1
 
 
 async def filename_letter_checks(analysis_list: list[Analysis]):
