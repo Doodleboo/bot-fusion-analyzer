@@ -10,7 +10,7 @@ from discord.user import User, ClientUser
 
 from .enums import IdType
 
-MAX_DEX_ID = 594    # Shiinotic
+MAX_DEX_ID = 604    # Samurott
 AUTOGEN_MAX_ID = 572    # Dragalge
 NECROZMA_DEX_ID = 450
 
