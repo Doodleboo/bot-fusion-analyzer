@@ -178,7 +178,7 @@ def pokemon_name_position(pokemon_id: str, message_content: str) -> int:
 async def filename_letter_checks(analysis_list: list[Analysis]):
     """Ensures that in a given month, the same fusion by the same user follows a certain alt letter pattern"""
     past_instances = await search_in_same_month(analysis_list[0])
-    if past_instances > 26:
+    if past_instances > 52:
         await ctx().doodledoo.debug.send(f"Too many gallery instances: ({analysis_list[0].message.jump_url})")
         return
     if len(analysis_list) == 1:
@@ -215,13 +215,8 @@ async def ensure_correct_letter(analysis: Analysis, past_instances: int):
     if analysis.fusion_filename.letter == "a":  # "A" isn't a problem if there is no letterless version
         return
 
-    if past_instances == 0:
-        correct_letter = ""
-    elif 1 <= past_instances <= 26:
-        correct_letter = string.ascii_lowercase[past_instances - 1]
-    elif 27 <= past_instances <= 52:
-        correct_letter = "z" + string.ascii_lowercase[past_instances - 27]
-    else:
+    correct_letter = get_correct_letter(past_instances)
+    if correct_letter is None:
         await ctx().doodledoo.debug.send(f"Too many gallery instances: ({analysis.message.jump_url})")
         return
 
@@ -244,7 +239,8 @@ def get_letter_range(starting_letter_pos: int, final_letter_pos: int) -> list[st
     letter_range = []
     for letter_pos in range(starting_letter_pos, final_letter_pos):
         correct_letter = get_correct_letter(letter_pos)
-        letter_range.append(correct_letter)
+        if correct_letter:
+            letter_range.append(correct_letter)
     return letter_range
 
 
@@ -259,8 +255,12 @@ async def check_letters_are_in_range(analysis_list: list[Analysis], letter_range
     return letter_range
 
 
-def get_correct_letter(current_instance: int) -> str:
-    if current_instance == 0:
+def get_correct_letter(past_instances: int) -> str | None:
+    if past_instances == 0:
         return ""
+    elif 1 <= past_instances <= 26:
+        return string.ascii_lowercase[past_instances - 1]
+    elif 27 <= past_instances <= 52:
+        return "a" + string.ascii_lowercase[past_instances - 27]
     else:
-        return string.ascii_lowercase[current_instance - 1]
+        return None
