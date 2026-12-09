@@ -10,6 +10,15 @@ Discord bot, provides feedback on custom sprites for the game [Pokémon Infinite
 - **NullnNow** contributed with the transparent color count feature
 
 # Changelog
+## Version 2.8
+- Additional check in the gallery analysis to ensure fusions are submitted in the correct order
+- Improved base handler notification system for custom bases in spritework
+- Internal sprite manager command to make the collection of collab credits easier for us to handle
+- Fix: previously, it didn't matter if the dot in the gallery message was something else (so, writing 472o371 would be fine)
+- Fix: Zigzag galposts will still get a good emoji as reaction even if the analysis is controversial
+- Fix: updating some Tutorial Mode sections to account for ?tag summons not being a thing anymore
+- Fix: Egg alt letters in filenames are now correctly parsed (the format is 123a_egg.png)
+
 ## Version 2.7
 - **Retry analysis:** Did you misspell a Pokemon name, or forget to put the IDs? Just edit your gallery message and press that retry button.
 - Zigzag gallery posts will now also get some emoji love

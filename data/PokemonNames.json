@@ -471,7 +471,7 @@
     {
         "id": "79",
         "name": "slowpoke",
-        "typos": [],
+        "typos": ["slopoke"],
         "display_name": "Slowpoke"
     },
     {
@@ -759,7 +759,7 @@
     {
         "id": "127",
         "name": "pinsir",
-        "typos": ["pinser"],
+        "typos": ["pinser", "pincir"],
         "display_name": "Pinsir"
     },
     {
@@ -939,7 +939,7 @@
     {
         "id": "157",
         "name": "typhlosion",
-        "typos": [],
+        "typos": ["typho", "typlos"],
         "display_name": "Typhlosion"
     },
     {
@@ -1017,7 +1017,7 @@
     {
         "id": "170",
         "name": "chinchou",
-        "typos": [],
+        "typos": ["chinchao"],
         "display_name": "Chinchou"
     },
     {
@@ -1323,7 +1323,7 @@
     {
         "id": "221",
         "name": "piloswine",
-        "typos": [],
+        "typos": ["pillows", "pilows"],
         "display_name": "Piloswine"
     },
     {
@@ -1695,7 +1695,7 @@
     {
         "id": "283",
         "name": "marshtomp",
-        "typos": ["marshstomp", "marstomp"],
+        "typos": ["marshstomp", "marstomp", "mashtomp"],
         "display_name": "Marshtomp"
     },
     {
@@ -1977,7 +1977,7 @@
     {
         "id": "330",
         "name": "pawniard",
-        "typos": ["painward", "painiard"],
+        "typos": ["painward", "painiard", "pawnyard"],
         "display_name": "Pawniard"
     },
     {
@@ -2025,7 +2025,7 @@
     {
         "id": "338",
         "name": "zoroark",
-        "typos": ["zorark", "soroark"],
+        "typos": ["zorark", "soroark", "zoroak"],
         "display_name": "Zoroark"
     },
     {
@@ -2181,7 +2181,7 @@
     {
         "id": "364",
         "name": "ferrothorn",
-        "typos": ["ferothorn"],
+        "typos": ["ferothorn", "ferrotorn"],
         "display_name": "Ferrothorn"
     },
     {
@@ -2583,7 +2583,7 @@
     {
         "id": "431",
         "name": "oricoriopompom",
-        "typos": ["pompom", "oricorio po", "pom-pom", "ponpon", "pon-pon"],
+        "typos": ["pompom", "oricorio po", "pom-pom", "ponpon", "pon-pon", "pom pom"],
         "display_name": "Oricorio Pom-Pom"
     },
     {
@@ -2727,7 +2727,7 @@
     {
         "id": "455",
         "name": "toxapex",
-        "typos": [],
+        "typos": ["toxpex", "toxepex"],
         "display_name": "Toxapex"
     },
     {
@@ -2757,7 +2757,7 @@
     {
         "id": "460",
         "name": "palossand",
-        "typos": ["pallossand", "palosand"],
+        "typos": ["pallossand", "palosand", "pallosand"],
         "display_name": "Palossand"
     },
     {
@@ -2775,7 +2775,7 @@
     {
         "id": "463",
         "name": "rockruff",
-        "typos": ["rocruff", "rochruff"],
+        "typos": ["rocruff", "rochruff", "rockruf"],
         "display_name": "Rockruff"
     },
     {
@@ -2938,7 +2938,7 @@
     {
         "id": "490",
         "name": "gourgeist",
-        "typos": ["gorgeist", "gourgest"],
+        "typos": ["gorgeist", "gourgest", "gourgiest"],
         "display_name": "Gourgeist"
     },
     {
@@ -3076,7 +3076,7 @@
     {
         "id":"513",
         "name": "shiftry",
-        "typos": ["shiftree"],
+        "typos": ["shiftree", "shifry"],
         "display_name":"Shiftry"
     },
     {
@@ -3106,7 +3106,7 @@
     {
         "id":"518",
         "name": "surskit",
-        "typos": ["surscit", "surkit"],
+        "typos": ["surscit", "surkit", "surksit"],
         "display_name":"Surskit"
     },
     {
@@ -3430,7 +3430,7 @@
     {
         "id":"572",
         "name": "dragalge",
-        "typos": ["dragage"],
+        "typos": ["dragage", "dragal", "dragalg"],
         "display_name":"Dragalge"
     },
     {
@@ -3456,6 +3456,174 @@
         "name": "gastrodonwest",
         "typos": ["gastrodon w", "gastodon w", "gastrodos w", "gastrodon.w", "gastrodon..w"],
         "display_name":"Gastrodon West"
+    },
+    {
+        "id":"577",
+        "name": "tornadusincarnate",
+        "typos": ["tornadus.inc", "tornadus..inc", "turnudus.inc", "turnudus..inc"],
+        "display_name":"Tornadus Incarnate"
+    },
+    {
+        "id":"578",
+        "name": "tornadustherian",
+        "typos": ["tornadus.the", "tornadus..the", "turnudus.the", "turnudus..the"],
+        "display_name":"Tornadus Therian"
+    },
+    {
+        "id":"579",
+        "name": "thundurusincarnate",
+        "typos": ["thundurus.inc", "thundurus..inc", "thunderus.inc", "thunderus..inc"],
+        "display_name":"Thundurus Incarnate"
+    },
+    {
+        "id":"580",
+        "name": "thundurustherian",
+        "typos": ["thundurus.the", "thundurus..the", "thunderus.the", "thunderus..the"],
+        "display_name":"Thundurus Therian"
+    },
+    {
+        "id":"581",
+        "name": "landorusincarnate",
+        "typos": ["landorus.inc", "landorus..inc", "landurus.inc", "landurus..inc"],
+        "display_name":"Landorus Incarnate"
+    },
+    {
+        "id":"582",
+        "name": "landorustherian",
+        "typos": ["landorus.the", "landorus..the", "landurus.the", "landurus..the"],
+        "display_name":"Landorus Therian"
+    },
+    {
+        "id":"583",
+        "name": "salandit",
+        "typos": ["saladit", "sandladit"],
+        "display_name":"Salandit"
+    },
+    {
+        "id":"584",
+        "name": "salazzle",
+        "typos": ["salazle", "salazze"],
+        "display_name":"Salazzle"
+    },
+    {
+      "id":"585",
+      "name": "inkay",
+      "typos": ["inkey"],
+      "display_name":"Inkay"
+    },
+    {
+      "id":"586",
+      "name": "malamar",
+      "typos": ["malmar", "mamalar"],
+      "display_name":"Malamar"
+    },
+    {
+      "id":"587",
+      "name": "archen",
+      "typos": ["arhcen", "arkhen"],
+      "display_name":"Archen"
+    },
+    {
+      "id":"588",
+      "name": "archeops",
+      "typos": ["arceohps", "archeps"],
+      "display_name":"Archeops"
+    },
+    {
+      "id":"589",
+      "name": "tirtouga",
+      "typos": ["turtouga", "tirtoga"],
+      "display_name":"Tirtouga"
+    },
+    {
+      "id":"590",
+      "name": "carracosta",
+      "typos": ["carcosta", "carrecosta"],
+      "display_name":"Carracosta"
+    },
+    {
+      "id":"591",
+      "name": "drilbur",
+      "typos": ["drillbur", "drilbir", "drilber"],
+      "display_name":"Drilbur"
+    },
+    {
+      "id":"592",
+      "name": "excadrill",
+      "typos": ["excadril", "exadril", "escadril"],
+      "display_name":"Excadrill"
+    },
+    {
+      "id":"593",
+      "name": "morelull",
+      "typos": ["morelul", "morellul", "morlul"],
+      "display_name":"Morelull"
+    },
+    {
+      "id":"594",
+      "name": "shiinotic",
+      "typos": ["shinotic", "shiin", "inotic"],
+      "display_name":"Shiinotic"
+    },
+    {
+      "id":"595",
+      "name": "victini",
+      "typos": ["victiny", "vicini"],
+      "display_name":"Victini"
+    },
+    {
+      "id":"596",
+      "name": "snivy",
+      "typos": ["snivee"],
+      "display_name":"Snivy"
+    },
+    {
+      "id":"597",
+      "name": "servine",
+      "typos": ["servein", "servain", "sirvine"],
+      "display_name":"Servine"
+    },
+    {
+      "id":"598",
+      "name": "serperior",
+      "typos": ["seperior"],
+      "display_name":"Serperior"
+    },
+    {
+      "id":"599",
+      "name": "tepig",
+      "typos": ["tepid"],
+      "display_name":"Tepig"
+    },
+    {
+      "id":"600",
+      "name": "pignite",
+      "typos": ["pignight"],
+      "display_name":"Pignite"
+    },
+    {
+      "id":"601",
+      "name": "emboar",
+      "typos": ["embore"],
+      "display_name":"Emboar"
+    },
+    {
+      "id":"602",
+      "name": "oshawott",
+      "typos": ["oshawot"],
+      "display_name":"Oshawott"
+    },
+    {
+      "id":"603",
+      "name": "dewott",
+      "typos": ["dewot"],
+      "display_name":"Dewott"
+    },
+    {
+      "id":"604",
+      "name": "samurott",
+      "typos": ["samurot"],
+      "display_name":"Samurott"
     }
 
     ]

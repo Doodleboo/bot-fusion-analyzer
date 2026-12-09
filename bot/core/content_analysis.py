@@ -87,7 +87,9 @@ def handle_unknown_id(analysis: Analysis):
 
 def handle_dex_verification(analysis: Analysis, fusion_id: str):
     id_type = analysis.fusion_filename.id_type
-    if utils.is_invalid_fusion_id(fusion_id):
+    if fusion_id is None:
+        return
+    elif utils.is_invalid_fusion_id(fusion_id):
         analysis.add_issue(OutOfDex(fusion_id))
     elif id_type.is_custom_base() or id_type.is_egg():
         handle_pokemon_name(analysis, fusion_id, id_type.is_egg())

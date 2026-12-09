@@ -19,10 +19,10 @@ if bot_environment == "local":
     id_channel_logs_pif     = id_channel_logs_doodledoo
     id_channel_debug_pif    = id_channel_debug_doodledoo
     id_spriter_apps_pif     = 1365804567127916655
-    id_channel_zigzagoon    = id_channel_debug_doodledoo
+    id_channel_zigzagoon    = id_channel_logs_doodledoo
     id_spritework           = 1374857028509503538
     id_bot_chat             = id_channel_logs_doodledoo
-    id_base_handler         = id_channel_debug_doodledoo
+    id_base_handler         = id_channel_logs_doodledoo
 elif bot_environment == "pif":
     id_server_pif           = 302153478556352513
     id_channel_gallery_pif  = 543958354377179176

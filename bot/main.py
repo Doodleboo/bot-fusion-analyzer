@@ -36,9 +36,21 @@ async def similar_command(interaction: discord.Interaction, sprite: discord.Atta
     await command_actions.similar_action(interaction, sprite)
 
 
+@tree.command(name="extract-collab-credits", description="Get collab credits from the gallery. Internal use only")
+async def gallery_collab_credits(interaction: discord.Interaction):
+    await command_actions.collab_credits_action(interaction)
+
+
+@tree.command(name="sync-commands", description="Manually sync application commands. Internal use only")
+async def sync_commands(interaction: discord.Interaction):
+    if interaction.user.id != 171301358186659841:
+        return
+    await tree.sync()
+    await interaction.response.send_message('Commands have been synced. Remember to do Ctrl + R inside Discord too.')
+
+
 @bot.event
 async def on_ready():
-    await tree.sync()
     await set_bot_up(bot)
     add_persistent_items(bot)
     await ctx().doodledoo.logs.send(content="Bot online")

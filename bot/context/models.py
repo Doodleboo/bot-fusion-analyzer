@@ -2,7 +2,7 @@ from discord import Guild
 from discord.channel import TextChannel as Channel
 
 
-class ServerContext():
+class ServerContext:
     server: Guild
     gallery: Channel
     assets: Channel
@@ -31,7 +31,7 @@ class ServerContext():
         self.ditto = ditto
 
 
-class GlobalContext():
+class GlobalContext:
     doodledoo: ServerContext
     pif: ServerContext
     def __init__(self,

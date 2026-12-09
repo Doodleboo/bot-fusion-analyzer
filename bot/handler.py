@@ -12,7 +12,7 @@ from bot.context.setup import ctx
 from bot.context.user_identifier import user_is_potential_spriter, user_is_sprite_manager
 from bot.core.analysis import Analysis
 from bot.core.analyzer import send_full_analysis, generate_analysis, generate_gallery_analysis_list
-from bot.gallery.emojis import react_with_emoji, replace_emoji
+from bot.gallery.emojis import react_with_emoji, replace_emoji, react_with_good_emoji
 from bot.misc.enums import AnalysisType, Severity, OptedType
 from bot.misc.exceptions import MisnumberedGalleryID
 from bot.misc.utils import fancy_print, attachment_not_an_image
@@ -74,25 +74,30 @@ async def handle_zigzag_galpost(message: Message):
         channel = ctx().pif.zigzagoon
     else:
         channel = ctx().pif.logs
+        await react_with_good_emoji(analysis, message)  # Reacting with good emojis even on controversial
     await send_full_analysis(analysis, channel)
-    if analysis.severity != Severity.refused:
-        await react_with_emoji([analysis], message)
 
 
-async def handle_regular_analysis(message: Message, auto_spritework: bool = False, reply_text: str|None = None):
+async def handle_regular_analysis(message: Message, auto_spritework: bool = False,
+                                  reply_text: str|None = None, opted_out: bool = False):
     channel = message.channel
     if auto_spritework:
         analysis_type = AnalysisType.auto_spritework
     else:
         analysis_type = AnalysisType.ping_reply
+    ai_notified = False
+    base_notified = False
     for specific_attachment in message.attachments:
         if attachment_not_an_image(specific_attachment):
             continue
         analysis = generate_analysis(message, specific_attachment, analysis_type, reply_text)
         try:
-            await notify_if_ai(analysis, message, analysis_type, channel)
-            await notify_base_handlers(analysis, message, analysis_type)
-            await send_full_analysis(analysis, channel)
+            if not ai_notified:
+                ai_notified = await notify_if_ai(analysis, message, analysis_type, channel)
+            if not base_notified:
+                base_notified = await notify_base_handlers(analysis, message, analysis_type)
+            if not opted_out:
+                await send_full_analysis(analysis, channel)
         except discord.Forbidden:
             await ctx().doodledoo.debug.send(f"Missing permissions in {channel.name}: {channel.jump_url}")
 
@@ -131,14 +136,15 @@ async def handle_spritework_post(thread: Thread):
         return
 
     author = spritework_message.author
-    if not await is_opted_out_user(author, OptedType.auto_analysis):
-        log_event("SprWork >", spritework_message)
-        await handle_regular_analysis(message=spritework_message, auto_spritework=True)
 
-        if user_is_potential_spriter(author):
-            await asyncio.sleep(1)
-            await send_tutorial_mode_prompt(author, thread)
-            return
+    opted_out_of_spritework_analysis = await is_opted_out_user(author, OptedType.auto_analysis)
+    log_event("SprWork >", spritework_message)
+    await handle_regular_analysis(message=spritework_message, auto_spritework=True,
+                                  opted_out=opted_out_of_spritework_analysis)
+    if not opted_out_of_spritework_analysis and user_is_potential_spriter(author):
+        await asyncio.sleep(1)
+        await send_tutorial_mode_prompt(author, thread)
+        return
 
     if not await is_opted_out_user(author, OptedType.timestamp):
         await send_swablu_timestamp(author, thread)
@@ -246,25 +252,31 @@ async def fetch_thread_message(thread: Thread) -> Message|None:
 
 
 async def notify_if_ai(analysis: Analysis, message: Message, analysis_type: AnalysisType,
-                       channel: TextChannel | Thread | DMChannel):
+                       channel: TextChannel | Thread | DMChannel) -> bool:
     new_user_in_spritework = (user_is_potential_spriter(message.author)
                               and analysis_type.is_automatic_spritework_analysis())
-    if analysis.ai_suspicion >= 10 and new_user_in_spritework:
-        warn_message = f"{SPRITE_MANAGER_PING} Potential AI sprite: {message.jump_url}"
-        await ctx().pif.bot_chat.send(content=warn_message)
     if analysis.ai_suspicion >= 5 and new_user_in_spritework:
         await channel.send(content="Thanks for posting to spritework!\n"
                                    "As a general reminder to new users, sprites here are meant to be made by "
                                    "the users who submit them, without the use of AI at any stage.\n"
                                    "Welcome to the community!")
         await asyncio.sleep(5)
+    if analysis.ai_suspicion >= 10 and new_user_in_spritework:
+        warn_message = f"{SPRITE_MANAGER_PING} Potential AI sprite: {message.jump_url}"
+        await ctx().pif.bot_chat.send(content=warn_message)
+        return True
+    return False
 
 
-async def notify_base_handlers(analysis: Analysis, message: Message, analysis_type: AnalysisType):
+async def notify_base_handlers(analysis: Analysis, message: Message, analysis_type: AnalysisType) -> bool:
     custom_base_in_spritework = (analysis.fusion_filename and analysis.fusion_filename.id_type.is_custom_base()
                                  and analysis_type.is_automatic_spritework_analysis())
-    if custom_base_in_spritework:
-        await ctx().pif.ditto.send(f"{BASE_HANDLER_PING} New custom base in Spritework: {message.jump_url}")
+    if not custom_base_in_spritework:
+        return False
+
+    base_handler_ping_text = f"{BASE_HANDLER_PING} New custom base in Spritework: {message.jump_url}"
+    await ctx().pif.ditto.send(content=base_handler_ping_text, view=HideButtonView())
+    return True
 
 
 
@@ -289,7 +301,7 @@ class RetryButton(DynamicItem[Button],
         self.is_assets_gallery = (gallery == AnalysisType.assets_gallery.value)
         self.message_id = message_id
         super().__init__(
-            Button(label="Retry analysis (use after you've edited the message)", style=ButtonStyle.primary,
+            Button(label="Retry analysis (use after you've edited the message)", style=ButtonStyle.primary, # type: ignore
                    emoji="♻", custom_id=f"retry:{user_id}:{gallery}:{message_id}")
         )
 
@@ -304,9 +316,9 @@ class RetryButton(DynamicItem[Button],
         return is_analyzed_user_or_sprite_manager(self.user_id, interaction)
 
     async def callback(self, interaction: Interaction):
+        await interaction.response.defer()  # type: ignore
         gallery_message = await grab_gallery_message(self.is_assets_gallery, self.message_id)
         await handle_retried_analysis(gallery_message, AnalysisType(self.gallery))
-        self.view.stop()
         await interaction.message.edit(content="**Analysis retried successfully below**", view=None)
 
 
@@ -314,7 +326,7 @@ class DismissRetry(DynamicItem[Button], template=r'dismissRetry:(?P<id>[0-9]+)')
     def __init__(self, user_id: int) -> None:
         self.user_id: int = user_id
         super().__init__(
-            Button(label="Dismiss", style=ButtonStyle.secondary, custom_id=f"dismissRetry:{user_id}")
+            Button(label="Dismiss", style=ButtonStyle.secondary, custom_id=f"dismissRetry:{user_id}")   # type: ignore
         )
 
     async def interaction_check(self, interaction: Interaction) -> bool:
@@ -326,8 +338,23 @@ class DismissRetry(DynamicItem[Button], template=r'dismissRetry:(?P<id>[0-9]+)')
         return cls(user_id)
 
     async def callback(self, interaction: Interaction):
-        self.view.stop()
-        await interaction.message.edit(view=None)
+        await interaction.response.edit_message(view=None)  # type: ignore
+
+
+# Base handler: hide button
+
+class HideButtonView(View):
+    def __init__(self):
+        super().__init__(timeout=None)
+
+    async def on_error(self, interaction: Interaction, error: Exception, item: Item[Any], /) -> None:
+        await ctx().doodledoo.debug.send(f"HIDE ERROR in {interaction.channel} ({interaction.channel.jump_url})\n")
+        raise RuntimeError from error
+
+    @discord.ui.button(label="Remove/Not a base", style=ButtonStyle.secondary)
+    async def hide_button(self, interaction: Interaction, _: Button):
+        await interaction.message.delete()
+        self.stop()
 
 
 def is_analyzed_user_or_sprite_manager(og_user_id: int, interaction: Interaction) -> bool:

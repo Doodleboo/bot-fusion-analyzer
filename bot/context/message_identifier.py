@@ -7,7 +7,7 @@ from . import setup
 from .bot_context import (id_channel_gallery_pif, id_channel_assets_pif,
                           id_spriter_apps_pif, id_spritework)
 
-ZIGZAG_ID = 1185671488611819560 #1185671488611819560
+ZIGZAG_ID = 1561432707534159923 # Old Zigzag: 1185671488611819560
 YANMEGA_ID = 204255221017214977
 
 TAG_CUSTOMIZATION_ID = 1200461437726883921

@@ -172,6 +172,11 @@ class MissingLetters(Issue):
         return f"{self.description.value}: {self.missing_letters}"
 
 
+class WrongFusionOrder(Issue):
+    description = Description.wrong_order
+    severity = Severity.controversial
+
+
 class NotPng(Issue):
     description = Description.not_png
     severity = Severity.refused

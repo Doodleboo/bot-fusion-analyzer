@@ -1,7 +1,5 @@
 import re
 import string
-from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
 
 from discord import Message
 
@@ -10,8 +8,9 @@ from bot.core.analysis import Analysis
 from bot.core.content_analysis import handle_dex_verification
 from bot.core.filename_analysis import FusionFilename
 from bot.core.issues import MissingMessageId, UnknownSprite, DifferentFilenameIds, IncorrectGallery, \
-    FileName, OutOfDex, PokemonNameNotFound, MoreThanOneImage
+    FileName, OutOfDex, PokemonNameNotFound, MoreThanOneImage, WrongFusionOrder
 from bot.gallery.emojis import check_for_custom_emoji
+from bot.gallery.gallery_history import first_day_of_current_month
 from bot.misc import utils
 from bot.misc.exceptions import DifferentFusionsInSameGalleryMessage, MisnumberedGalleryID
 
@@ -68,7 +67,7 @@ def correct_content_ids(first_analysis: Analysis, first_filename: FusionFilename
 
 
 def exact_content_id_found(analysis: Analysis, filename_id: str) -> bool:
-    exact_content_id_result = re.search(filename_id, analysis.message.content)
+    exact_content_id_result = re.search(filename_id.replace('.', '\.'), analysis.message.content)
     if exact_content_id_result is not None:
         return True
     analysis.add_issue(MissingMessageId())
@@ -123,11 +122,24 @@ def pokemon_name_checks(analysis_list: list[Analysis]):
     if first_analysis.issues.has_issue(OutOfDex):
         return
     ensure_pokemon_names_appear(first_analysis)
+    if first_analysis.fusion_filename.id_type.is_fusion():
+        ensure_correct_fusion_order(first_analysis)
 
 
 def ensure_pokemon_names_appear(analysis: Analysis):
     for pokemon_id in analysis.fusion_filename.ids_list():
         check_name_in_message(pokemon_id, analysis)
+
+
+def ensure_correct_fusion_order(analysis: Analysis):
+    message_content = analysis.message.content.lower()
+    ids_list: list[str] = analysis.fusion_filename.ids_list()
+    head_text_position = pokemon_name_position(ids_list[0], message_content)
+    body_text_position = pokemon_name_position(ids_list[1], message_content)
+    if head_text_position == -1 or body_text_position == -1:
+        return
+    if head_text_position > body_text_position:
+        analysis.add_issue(WrongFusionOrder())
 
 
 def check_name_in_message(pokemon_id: str, analysis: Analysis):
@@ -150,10 +162,23 @@ def check_typos_in_message(pokemon_id: str, message_content: str) -> bool:
     return False
 
 
+def pokemon_name_position(pokemon_id: str, message_content: str) -> int:
+    clean_name = NAME_MAP.get(pokemon_id)
+    clean_name_result = re.search(clean_name.lower(), message_content)
+    if clean_name_result is not None:
+        return clean_name_result.start()
+    typos: list[str] = TYPOS_MAP.get(pokemon_id)
+    for typo in typos:
+        typo_result = re.search(typo.lower(), message_content)
+        if typo_result is not None:
+            return typo_result.start()
+    return -1
+
+
 async def filename_letter_checks(analysis_list: list[Analysis]):
     """Ensures that in a given month, the same fusion by the same user follows a certain alt letter pattern"""
     past_instances = await search_in_same_month(analysis_list[0])
-    if past_instances > 26:
+    if past_instances > 52:
         await ctx().doodledoo.debug.send(f"Too many gallery instances: ({analysis_list[0].message.jump_url})")
         return
     if len(analysis_list) == 1:
@@ -169,17 +194,9 @@ async def search_in_same_month(analysis: Analysis) -> int:
         gallery_channel = ctx().pif.assets
 
     match_count = 0
-    async for message in gallery_channel.history(after=last_day_of_previous_month(), oldest_first=True):
+    async for message in gallery_channel.history(after=first_day_of_current_month(), oldest_first=True):
         match_count += same_fusion_and_author_instances(message, analysis.message, analysis.fusion_filename.dex_ids)
     return match_count
-
-
-def last_day_of_previous_month() -> datetime:
-    # Gallery cutoff: Midnight EST when a new month starts
-    est_tz = ZoneInfo("America/New_York")
-    now = datetime.now(est_tz)
-    first_day_of_current_month = datetime(now.year, now.month, 1, tzinfo=est_tz)
-    return first_day_of_current_month - timedelta(days=1)
 
 
 def same_fusion_and_author_instances(message: Message, og_message: Message, id_to_find: str) -> int:
@@ -197,13 +214,12 @@ def same_fusion_and_author_instances(message: Message, og_message: Message, id_t
 async def ensure_correct_letter(analysis: Analysis, past_instances: int):
     if analysis.fusion_filename.letter == "a":  # "A" isn't a problem if there is no letterless version
         return
-    if past_instances == 0:
-        correct_letter = ""
-    elif past_instances > 26:
+
+    correct_letter = get_correct_letter(past_instances)
+    if correct_letter is None:
         await ctx().doodledoo.debug.send(f"Too many gallery instances: ({analysis.message.jump_url})")
         return
-    else:
-        correct_letter = string.ascii_lowercase[past_instances - 1]
+
     if correct_letter != analysis.fusion_filename.letter:
         await ctx().doodledoo.debug.send(f"Potentially wrong letter **{analysis.fusion_filename.letter}** shold be {correct_letter}: ({analysis.message.jump_url})")
         #analysis.add_issue(WrongLetter(correct_letter))
@@ -223,7 +239,8 @@ def get_letter_range(starting_letter_pos: int, final_letter_pos: int) -> list[st
     letter_range = []
     for letter_pos in range(starting_letter_pos, final_letter_pos):
         correct_letter = get_correct_letter(letter_pos)
-        letter_range.append(correct_letter)
+        if correct_letter:
+            letter_range.append(correct_letter)
     return letter_range
 
 
@@ -238,8 +255,12 @@ async def check_letters_are_in_range(analysis_list: list[Analysis], letter_range
     return letter_range
 
 
-def get_correct_letter(current_instance: int) -> str:
-    if current_instance == 0:
+def get_correct_letter(past_instances: int) -> str | None:
+    if past_instances == 0:
         return ""
+    elif 1 <= past_instances <= 26:
+        return string.ascii_lowercase[past_instances - 1]
+    elif 27 <= past_instances <= 52:
+        return "a" + string.ascii_lowercase[past_instances - 27]
     else:
-        return string.ascii_lowercase[current_instance - 1]
+        return None

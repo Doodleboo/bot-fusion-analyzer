@@ -7,6 +7,7 @@ from discord import Interaction, DMChannel
 from discord.embeds import Embed
 
 from bot.core import sprite_analysis
+from bot.gallery.gallery_history import generate_sprite_gallery_credits_file, generate_assets_gallery_credits_file
 from bot.misc.utils import fancy_print
 from bot.spritework.tutorial_mode import PromptButtonsView
 
@@ -76,6 +77,17 @@ async def similar_action(interaction: discord.Interaction, attachment: discord.A
     await interaction.response.send_message(embed = similar_embed)
 
 
+async def collab_credits_action(interaction: discord.Interaction):
+    log_command(interaction, "/extract-collab-credits")
+    if interaction.user.id != 171301358186659841:
+        response_text = f"Hi {interaction.user.mention}! Sorry, this command is for internal use only."
+        await interaction.response.send_message(content=response_text, ephemeral=True, delete_after=60)
+        return
+    response = await interaction.response.send_message("Collab credits in progress...", ephemeral=True)
+    await generate_sprite_gallery_credits_file()
+    await generate_assets_gallery_credits_file()
+    await interaction.followup.edit_message(message_id=response.message_id,
+                                            content="Collab credits processed successfully.")
 
 
 def get_sorted_color_dict(image) -> frozenset[frozenset[tuple]]:
